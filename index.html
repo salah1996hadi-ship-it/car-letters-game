@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#123d35">
+<title>سيارة الحروف الذكية</title>
+<style>
+:root{--green:#123d35;--green2:#1d6652;--gold:#ffd36b;--cream:#fff8e8;--ink:#18352f;--red:#ef6a65}
+*{box-sizing:border-box} body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#e6f6ed,#fff5d9);color:var(--ink);min-height:100vh}
+button,input{font:inherit} button{border:0;cursor:pointer;touch-action:manipulation}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:14px 14px 24px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;background:var(--green);color:white;padding:12px 16px;border-radius:20px;box-shadow:0 7px 0 #0b2d27}
+.brand{font-weight:900;font-size:18px}.stars{background:#ffffff20;border-radius:30px;padding:7px 12px;color:#ffe08a;font-weight:bold}
+.screen{display:none;flex:1}.screen.active{display:flex;flex-direction:column;gap:14px}
+.hero{background:linear-gradient(145deg,#1a7059,#0f4137);color:white;border-radius:28px;padding:22px 18px;text-align:center;box-shadow:0 8px 0 #0b3029;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff12}.hero:before{width:150px;height:150px;top:-70px;right:-40px}.hero:after{width:110px;height:110px;bottom:-60px;left:-25px}
+.logoCar{font-size:68px;filter:drop-shadow(0 6px 2px #062c2580);position:relative}
+h1{font-size:27px;margin:4px 0 8px} .sub{opacity:.9;line-height:1.7;margin:0}
+.panel{background:white;border-radius:22px;padding:18px;box-shadow:0 5px 18px #164a3512}
+label{display:block;font-weight:bold;margin:0 0 8px}
+input{width:100%;padding:14px;border:2px solid #dcebe1;border-radius:14px;background:#fbfffc;outline:none}
+input:focus{border-color:#48a27c}
+.primary{background:var(--gold);color:#543b0d;font-weight:900;padding:15px 18px;border-radius:16px;box-shadow:0 5px 0 #d4a947;font-size:18px}
+.secondary{background:#e8f4ed;color:var(--green);font-weight:bold;padding:13px 16px;border-radius:14px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.level{padding:13px 6px;border-radius:15px;background:#edf6ef;color:var(--green);font-weight:bold;border:2px solid transparent}
+.level.selected{border-color:#d5a83f;background:#fff5d8}
+.gameHead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.progressWrap{height:10px;background:#dcebe1;border-radius:20px;overflow:hidden;margin-top:-5px}.progressFill{height:100%;width:0;background:linear-gradient(90deg,#f5c65c,#55b985);border-radius:20px;transition:width .3s}
+.pill{background:white;border-radius:30px;padding:8px 12px;font-weight:bold;font-size:13px}
+.question{background:#fff;border-radius:20px;padding:14px;text-align:center;box-shadow:0 4px 14px #164a3510}
+.question small{color:#6c8c7d;font-weight:bold}.question strong{display:block;font-size:28px;margin-top:5px;color:var(--green)}
+.road{height:360px;min-height:330px;position:relative;overflow:hidden;border-radius:25px;background:linear-gradient(90deg,#75c58a 0 12%,#444b52 12% 88%,#75c58a 88%);border:5px solid white;box-shadow:0 5px 16px #164a3520;isolation:isolate}
+.road:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:5px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,#fff 0 25px,transparent 25px 48px);opacity:.75;animation:roadmove .65s linear infinite}
+.road:after{content:"";position:absolute;left:13%;right:13%;top:0;bottom:0;border-left:3px dashed #ffffff55;border-right:3px dashed #ffffff55}.junction{position:absolute;z-index:0;top:105px;left:50%;width:150px;height:95px;transform:translateX(-50%);border:5px solid #68747a;border-bottom:0;border-radius:75px 75px 0 0;opacity:.85}.sideRoad{position:absolute;top:135px;width:38%;height:54px;background:#555d63;border-top:4px solid #788187;border-bottom:4px solid #788187;z-index:0}.sideRoad.left{left:-10%;transform:rotate(-12deg);border-radius:0 18px 18px 0}.sideRoad.right{right:-10%;transform:rotate(12deg);border-radius:18px 0 0 18px}.house{position:absolute;z-index:1;font-size:27px;bottom:72px}.house.left{left:1%}.house.right{right:1%}
+.gates{position:absolute;top:23px;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:0 14px;z-index:2}
+.gate{background:#fff9e9;border:4px solid #e8bb55;border-radius:16px 16px 9px 9px;min-height:78px;color:#173d32;font-size:29px;font-weight:900;box-shadow:0 5px 0 #a9782e;display:flex;align-items:center;justify-content:center}
+.gate:active{transform:translateY(3px);box-shadow:0 2px 0 #a9782e}
+.car{position:absolute;z-index:3;bottom:24px;left:50%;transform:translateX(-50%);font-size:66px;filter:drop-shadow(0 6px 2px #1118);transition:left .22s;animation:carbob .7s ease-in-out infinite alternate}
+.car.bump{animation:bump .35s}@keyframes bump{50%{transform:translateX(-50%) translateY(-9px) rotate(-5deg)}}@keyframes roadmove{to{background-position:0 48px}}@keyframes carbob{to{margin-bottom:5px}}
+.roadHint{position:absolute;bottom:7px;left:0;right:0;text-align:center;color:#fff;font-size:11px;z-index:1;opacity:.9}.tree{position:absolute;z-index:1;font-size:29px}.t1{left:2%;top:45%}.t2{right:2%;top:63%}.cloud{position:absolute;top:45%;left:2%;font-size:23px;opacity:.85}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.controls button{background:white;border-radius:14px;padding:12px;color:var(--green);font-weight:bold;box-shadow:0 3px 0 #d8e6dc}
+.feedback{min-height:50px;text-align:center;font-weight:900;font-size:18px;padding:10px;border-radius:15px;background:#fff}
+.feedback.good{background:#e0f7e7;color:#147443;animation:cheer .45s ease}.feedback.bad{background:#fff0e9;color:#b64b37;animation:shake .25s ease}@keyframes cheer{50%{transform:scale(1.035)}}@keyframes shake{25%{transform:translateX(4px)}75%{transform:translateX(-4px)}}
+.result{text-align:center}.result .big{font-size:72px}
+.muted{color:#6d887a;font-size:13px;line-height:1.6;text-align:center}
+@media(max-height:700px){.road{height:300px;min-height:290px}.app{gap:9px}.hero{padding:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="brand">🚗 سيارة الحروف الذكية</div><div class="stars">⭐ <span id="starCount">0</span></div></header>
+
+  <section id="home" class="screen active">
+    <div class="hero"><div class="logoCar">🚙</div><h1>هيا نتعلم ونلعب!</h1><p class="sub">رحلة ممتعة مع الحروف والكلمات<br>اختَر الإجابة الصحيحة واجمع النجوم</p></div>
+    <div class="panel" id="achievementPanel">
+      <h3 style="margin:0 0 12px;color:var(--green)">🏅 إنجازات البطل</h3>
+      <div class="levels">
+        <div class="level"><strong id="homeStars">0</strong><br><small>نجمة جمعتها ⭐</small></div>
+        <div class="level"><strong id="homeBadges">0</strong><br><small>أوسمة 🏆</small></div>
+        <div class="level"><strong id="homeBest">0/50</strong><br><small>أفضل نتيجة 🎯</small></div>
+      </div>
+      <p class="muted" id="homeBadgeNames" style="margin:12px 0 0">ابدأ اللعب حتى تجمع أوسمتك!</p>
+    </div>
+    <div class="panel" id="journeyPanel">
+      <h3 style="margin:0 0 8px;color:var(--green)">🗺️ رحلة البطل</h3>
+      <p class="muted" style="margin:0 0 12px">اجمع النجوم وافتح محطات المغامرة!</p>
+      <div id="journeyMap" class="levels" style="grid-template-columns:repeat(2,1fr)">
+        <button class="level" data-station="0" data-station-name="البيت">🏡<br>البيت<br><small>البداية</small></button>
+        <button class="level" data-station="10" data-station-name="الحديقة">🌳<br>الحديقة<br><small>10 نجوم</small></button>
+        <button class="level" data-station="25" data-station-name="المدرسة">🏫<br>المدرسة<br><small>25 نجمة</small></button>
+        <button class="level" data-station="40" data-station-name="المدينة">🏙️<br>المدينة<br><small>40 نجمة</small></button>
+        <button class="level" data-station="60" data-station-name="القلعة الذهبية" style="grid-column:1/-1">🏰<br>القلعة الذهبية<br><small>60 نجمة</small></button>
+      </div>
+      <p id="journeyMessage" class="muted" style="margin:12px 0 0">🏡 ابدأ رحلتك من البيت!</p>
+    </div>
+    <div class="panel">
+      <label for="childName">شنو اسم البطل أو البطلة؟</label>
+      <input id="childName" maxlength="18" placeholder="اكتب اسم الطفل هنا">
+      <p style="font-weight:bold;margin:16px 0 9px">اختَر شخصية البطل</p>
+      <div class="levels" id="heroChoices">
+        <button class="level selected" data-hero="🧒">🧒<br><small>بطل</small></button>
+        <button class="level" data-hero="👧">👧<br><small>بطلة</small></button>
+        <button class="level" data-hero="🧑‍🚀">🧑‍🚀<br><small>رائد</small></button>
+      </div>
+      <p style="font-weight:bold;margin:16px 0 9px">اختَر سيارة البطل</p>
+      <div class="levels" id="carChoices">
+        <button class="level selected" data-car="🚙" data-cost="0">🚙<br><small>جيب • مفتوحة</small></button>
+        <button class="level" data-car="🚕" data-cost="10">🚕<br><small>تاكسي • 10 نجوم</small></button>
+        <button class="level" data-car="🚗" data-cost="25">🚗<br><small>سيارة • 25 نجمة</small></button>
+        <button class="level" data-car="🚓" data-cost="40">🚓<br><small>شرطة • 40 نجمة</small></button>
+        <button class="level" data-car="🏎️" data-cost="60">🏎️<br><small>سباق • 60 نجمة</small></button>
+      </div>
+      <p class="muted" id="garageMessage">اجمع النجوم حتى تفتح سيارات جديدة! 🚗</p>
+      <p style="font-weight:bold;margin:16px 0 9px">اختَر مستوى اللعب</p>
+      <div class="levels">
+        <button class="level selected" data-level="easy">🌱 مبتدئ<br><small>الحروف</small></button>
+        <button class="level" data-level="middle">🚦 متوسط<br><small>المقاطع</small></button>
+        <button class="level" data-level="hard">🏆 متقدم<br><small>الكلمات</small></button>
+      </div>
+    </div>
+    <button class="primary" id="startBtn">ابدأ الرحلة 🚗</button>
+    <p class="muted">اللعبة مناسبة للأطفال من 3 إلى 9 سنوات. يمكن تغيير الاسم والمستوى في أي وقت.</p>
+  </section>
+
+  <section id="game" class="screen">
+    <div class="gameHead"><div class="pill"><span id="heroIcon">🧒</span> <span id="playerLabel">البطل</span></div><div class="pill">المرحلة <span id="stage">1</span> / 50</div><div class="pill">⭐ <span id="roundStars">0</span></div><button class="pill" id="soundBtn" aria-label="تشغيل أو إيقاف الصوت">🔊 الصوت</button></div><div class="progressWrap"><div class="progressFill" id="progressFill"></div></div>
+    <div class="question"><small id="questionLead">اختَر الحرف</small><strong id="questionText">أين حرف أ؟</strong><div class="row" style="margin-top:10px"><button class="secondary" id="repeatBtn" style="padding:8px 10px">🔁 اسمع السؤال</button><button class="secondary" id="hintBtn" style="padding:8px 10px">💡 تلميح</button></div></div>
+    <div class="road">
+      <div class="gates" id="gates"></div>
+      <div class="car" id="car">🚙</div>
+      <div class="junction"></div><div class="sideRoad left"></div><div class="sideRoad right"></div><div class="roadHint">تقاطع طرق… اختَر بوابة الإجابة الصحيحة</div><div class="tree t1">🌳</div><div class="tree t2">🌴</div><div class="house left">🏠</div><div class="house right">🏪</div><div class="cloud">☁️</div>
+    </div>
+    <div class="controls">
+      <button data-lane="0">⬅️ يسار</button><button data-lane="1">⬆️ وسط</button><button data-lane="2">يمين ➡️</button>
+    </div>
+    <div class="feedback" id="feedback">يلا يا بطل، اختَر الإجابة! 🌟</div>
+    <div class="row"><button class="secondary" id="pauseBtn">⏸️ إيقاف مؤقت</button><button class="secondary" id="homeBtn">الرئيسية</button></div>
+  </section>
+
+  <section id="pause" class="screen"><div class="hero result"><div class="big">⏸️</div><h1>استراحة قصيرة</h1><p class="sub">خذ نفساً يا بطل، ونكمل من نفس المرحلة</p></div><button class="primary" id="resumeBtn">▶️ متابعة اللعب</button><button class="secondary" id="pauseHomeBtn">الرئيسية</button></section>
+
+  <section id="finish" class="screen">
+    <div class="hero result"><div class="big">🏆</div><h1>أحسنت يا <span id="finishName">بطل</span>!</h1><p class="sub">وصلت إلى نهاية الرحلة التعليمية</p></div>
+    <div class="panel result"><h2 style="color:#b78219">⭐ <span id="finalStars">0</span> نجمة</h2><p id="finishMessage">أنت بطل رائع!</p><div id="earnedBadge" style="font-size:42px;margin:10px">🏅</div><p id="badgeText" class="muted">وسام المثابرة</p></div>
+    <button class="primary" id="againBtn">نلعب مرة ثانية 🚗</button>
+    <button class="secondary" id="finishHomeBtn">الرئيسية</button>
+  </section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let level='easy', name=localStorage.getItem('carLettersName')||'البطل', selectedCar=localStorage.getItem('carLettersCar')||'🚙', selectedHero=localStorage.getItem('carLettersHero')||'🧒', round=0, stars=Number(localStorage.getItem('carLettersStars')||0), lane=1, locked=false, soundOn=true, questions=[];
+$('childName').value=name;$('car').textContent=selectedCar;$('heroIcon').textContent=selectedHero;
+$('starCount').textContent=stars;
+function refreshAchievements(){
+ const badges=JSON.parse(localStorage.getItem('carLettersBadges')||'[]');
+ const bests=JSON.parse(localStorage.getItem('carLettersBest')||'{}');
+ const best=Math.max(0,...Object.values(bests).map(Number));
+ $('homeStars').textContent=stars;
+ $('homeBadges').textContent=badges.length;
+ $('homeBest').textContent=best+'/50';
+ $('homeBadgeNames').textContent=badges.length?('أوسمتك: '+badges.join(' • ')):'ابدأ اللعب حتى تجمع أوسمتك!';
+ refreshJourney();
+ refreshGarage();
+}
+function refreshJourney(){
+ document.querySelectorAll('[data-station]').forEach(btn=>{
+  const required=Number(btn.dataset.station), unlocked=stars>=required;
+  btn.style.opacity=unlocked?'1':'.48';
+  btn.style.borderColor=unlocked?'#d5a83f':'#ccc';
+  const small=btn.querySelector('small');
+  if(small)small.textContent=unlocked?'🔓 مفتوحة':'🔒 '+required+' نجمة';
+ });
+ const stations=[['البيت',0],['الحديقة',10],['المدرسة',25],['المدينة',40],['القلعة الذهبية',60]];
+ const current=stations.filter(x=>stars>=x[1]).slice(-1)[0];
+ $('journeyMessage').textContent='📍 محطتك الحالية: '+current[0]+' • نجومك: '+stars;
+}
+function refreshGarage(){
+ document.querySelectorAll('#carChoices [data-car]').forEach(btn=>{
+  const cost=Number(btn.dataset.cost||0), unlocked=stars>=cost;
+  btn.disabled=!unlocked;btn.style.opacity=unlocked?'1':'.42';
+  const label=btn.querySelector('small');
+  if(label)label.textContent=cost===0?'🔓 مفتوحة':unlocked?'🔓 مفتوحة':'🔒 '+cost+' نجمة';
+  btn.classList.toggle('selected',btn.dataset.car===selectedCar);
+ });
+ $('garageMessage').textContent='سيارتك الحالية: '+selectedCar+' • اجمع النجوم لفتح المزيد';
+}
+document.querySelectorAll('[data-station]').forEach(btn=>btn.addEventListener('click',()=>{
+ const required=Number(btn.dataset.station);
+ if(stars<required){$('journeyMessage').textContent='🔒 تحتاج '+(required-stars)+' نجمة إضافية لفتح '+btn.dataset.stationName;speak('اجمع المزيد من النجوم لفتح هذه المحطة');}
+ else{$('journeyMessage').textContent='🎉 محطة '+btn.dataset.stationName+' مفتوحة! أحسنت يا '+name;speak('أحسنت يا '+name+'، محطة '+btn.dataset.stationName+' مفتوحة');}
+}));
+refreshAchievements();
+const banks={
+ easy:[
+ ['أ','أ','ب','ت'],['ب','ب','ث','ج'],['ت','ت','أ','ث'],['ث','ث','ت','ج'],['ج','ج','ح','خ'],
+ ['ح','ح','ج','خ'],['خ','خ','ح','د'],['د','د','ذ','ر'],['ذ','ذ','د','ز'],['ر','ر','ز','د'],
+ ['ز','ز','ر','س'],['س','س','ش','ص'],['ش','ش','س','ص'],['ص','ص','ض','س'],['ض','ض','ص','ط'],
+ ['ط','ط','ظ','ض'],['ظ','ظ','ط','ع'],['ع','ع','غ','ف'],['غ','غ','ع','ف'],['ف','ف','ق','غ'],
+ ['ق','ق','ف','ك'],['ك','ك','ق','ل'],['ل','ل','م','ك'],['م','م','ن','ل'],['ن','ن','م','ه'],
+ ['ه','ه','و','ن'],['و','و','ي','ه'],['ي','ي','و','ب'],['ا','ا','أ','إ'],['ء','ء','ئ','ؤ'],
+ ['أ','أ','ا','إ'],['إ','إ','أ','آ'],['آ','آ','أ','ا'],['ة','ة','ه','ت'],['ى','ى','ي','ا'],
+ ['ب','ب','ن','ت'],['م','م','ن','و'],['ل','ل','ك','م'],['س','س','ص','ش'],['ر','ر','ز','ذ'],
+ ['ف','ف','ق','ك'],['ج','ج','ح','خ'],['د','د','ر','ذ'],['ط','ط','ظ','ض'],['ع','ع','غ','ح'],
+ ['ن','ن','م','ي'],['و','و','ه','ي'],['ك','ك','ل','ق'],['ت','ت','ث','ب'],['ص','ص','س','ض']
+ ],
+ middle:[
+ ['بَ','بَ','بِ','بُ'],['مَ','مَ','مِ','مُ'],['سَ','سَ','سِ','سُ'],['كَ','كَ','كِ','كُ'],['لَ','لَ','لِ','لُ'],
+ ['رَ','رَ','رِ','رُ'],['نَ','نَ','نِ','نُ'],['تَ','تَ','تِ','تُ'],['دَ','دَ','دِ','دُ'],['فَ','فَ','فِ','فُ'],
+ ['قَ','قَ','قِ','قُ'],['جَ','جَ','جِ','جُ'],['حَ','حَ','حِ','حُ'],['خَ','خَ','خِ','خُ'],['صَ','صَ','صِ','صُ'],
+ ['عَ','عَ','عِ','عُ'],['هَ','هَ','هِ','هُ'],['وَ','وَ','وِ','وُ'],['يَ','يَ','يِ','يُ'],['طَ','طَ','طِ','طُ'],
+ ['بِ','بِ','بَ','بُ'],['مِ','مِ','مَ','مُ'],['سِ','سِ','سَ','سُ'],['كَ','كَ','كُ','كِ'],['لِ','لِ','لَ','لُ'],
+ ['رُ','رُ','رَ','رِ'],['نُ','نُ','نَ','نِ'],['تُ','تُ','تَ','تِ'],['دُ','دُ','دَ','دِ'],['فُ','فُ','فَ','فِ'],
+ ['با','با','بو','بي'],['بو','بو','با','بي'],['بي','بي','با','بو'],['ما','ما','مو','مي'],['مو','مو','ما','مي'],
+ ['مي','مي','ما','مو'],['سا','سا','سو','سي'],['سو','سو','سا','سي'],['سي','سي','سا','سو'],['لا','لا','لو','لي'],
+ ['لو','لو','لا','لي'],['لي','لي','لا','لو'],['را','را','رو','ري'],['رو','رو','را','ري'],['ري','ري','را','رو'],
+ ['نا','نا','نو','ني'],['نو','نو','نا','ني'],['ني','ني','نا','نو'],['تا','تا','تو','تي'],['تي','تي','تا','تو']
+ ],
+ hard:[
+ ['باب','باب','دار','نور'],['قمر','قمر','قلم','قلب'],['سمك','سمك','سوق','سيف'],['تمر','تمر','تفاح','تين'],['كتاب','كتاب','كلب','كرسي'],
+ ['ورد','ورد','ولد','وقت'],['نجم','نجم','نهر','نار'],['بيت','بيت','بنت','باب'],['شمس','شمس','شجر','شارع'],['موز','موز','ماء','ملح'],
+ ['أسد','أسد','أرنب','إبرة'],['بحر','بحر','برج','باب'],['تفاح','تفاح','تمر','تين'],['ثوب','ثوب','ثلج','ثعلب'],['جمل','جمل','جبل','جرس'],
+ ['حصان','حصان','حوت','حليب'],['خبز','خبز','خروف','خاتم'],['دجاجة','دجاجة','دب','دراجة'],['ذرة','ذرة','ذهب','ذئب'],['رمان','رمان','ريشة','رجل'],
+ ['زهرة','زهرة','زرافة','زيت'],['سمكة','سمكة','ساعة','سلة'],['شجرة','شجرة','شباك','شمس'],['صقر','صقر','صابون','صندوق'],['ضفدع','ضفدع','ضرس','ضوء'],
+ ['طائرة','طائرة','طبل','طماطم'],['ظرف','ظرف','ظل','ظبي'],['عنب','عنب','عسل','عين'],['غيمة','غيمة','غزال','غصن'],['فراشة','فراشة','فيل','فستان'],
+ ['قطة','قطة','قلم','قمر'],['كلب','كلب','كتاب','كرة'],['ليمون','ليمون','لعبة','لبن'],['مفتاح','مفتاح','مطر','موز'],['نحلة','نحلة','نمر','نار'],
+ ['هلال','هلال','هدية','هدهد'],['وردة','وردة','ورق','ولد'],['يد','يد','يوم','يمامة'],['مدرسة','مدرسة','مكتبة','مسجد'],['سيارة','سيارة','سفينة','سحابة'],
+ ['كرسي','كرسي','كوب','كعكة'],['خباز','خباز','خياط','خروف'],['برتقال','برتقال','بطيخ','بصل'],['جزرة','جزرة','جبن','جزر'],['عصفور','عصفور','عربة','عنب'],
+ ['مطر','مطر','مفتاح','موز'],['قلم','قلم','قمر','قميص'],['حقيبة','حقيبة','حذاء','حديقة'],['نافذة','نافذة','نجمة','نخلة'],['مصباح','مصباح','مروحة','ملعقة']
+ ]
+};
+function speak(text){
+ try{if(!soundOn||!('speechSynthesis'in window))return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=.84;u.pitch=1.55;const voices=speechSynthesis.getVoices();const ar=voices.find(v=>/^ar/i.test(v.lang));if(ar)u.voice=ar;speechSynthesis.speak(u)}catch(e){}
+}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+document.querySelectorAll('#home .level[data-level]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#home .level[data-level]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');level=b.dataset.level}));
+document.querySelectorAll('#heroChoices .level').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#heroChoices .level').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selectedHero=b.dataset.hero;localStorage.setItem('carLettersHero',selectedHero);$('heroIcon').textContent=selectedHero}));
+document.querySelectorAll('#carChoices .level').forEach(b=>b.addEventListener('click',()=>{const cost=Number(b.dataset.cost||0);if(stars<cost){$('garageMessage').textContent='تحتاج '+(cost-stars)+' نجمة إضافية لفتح هذه السيارة!';return;}document.querySelectorAll('#carChoices .level').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selectedCar=b.dataset.car;localStorage.setItem('carLettersCar',selectedCar);$('car').textContent=selectedCar;$('garageMessage').textContent='اختيار رائع! سيارتك الجديدة '+selectedCar;speak('سيارة رائعة!');}));
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function start(){name=$('childName').value.trim()||'البطل';localStorage.setItem('carLettersName',name);$('car').textContent=selectedCar;$('heroIcon').textContent=selectedHero;round=0;questions=shuffle(banks[level]).slice(0,50);$('playerLabel').textContent=name;$('roundStars').textContent='0';show('game');speak('يلا يا '+name+'، هيا نبدأ الرحلة!');loadQuestion()}
+function loadQuestion(){
+ locked=false;lane=1;$('stage').textContent=round+1;$('progressFill').style.width=((round)/questions.length*100)+'%';$('car').style.left='50%';
+ const q=questions[round],opts=shuffle([q[0],...shuffle(q.slice(2)).slice(0,2)]);
+ // Guarantee the correct answer is present exactly once.
+ const choices=shuffle([q[1],...opts.filter(x=>x!==q[1]).slice(0,2)]);
+ $('questionLead').textContent=level==='easy'?'اختَر الحرف المطلوب':level==='middle'?'اختَر المقطع الصحيح':'اختَر الكلمة الصحيحة';
+ $('questionText').textContent=level==='easy'?'أين حرف '+q[0]+'؟':level==='middle'?'أين المقطع '+q[0]+'؟':'أين كلمة '+q[0]+'؟';
+ $('gates').innerHTML='';
+ choices.forEach((v,i)=>{let b=document.createElement('button');b.className='gate';b.textContent=v;b.addEventListener('click',()=>answer(v,i));$('gates').appendChild(b)});
+ $('feedback').className='feedback';$('feedback').textContent='يلا يا '+name+'، اختَر البوابة الصحيحة! 🌟';
+ speak($('questionText').textContent);
+}
+function answer(value,index){
+ if(locked)return;locked=true;lane=index;$('car').style.left=(index===0?'28%':index===1?'50%':'72%');const correct=questions[round][0];
+ if(value===correct){stars++;localStorage.setItem('carLettersStars',stars);$('starCount').textContent=stars;$('roundStars').textContent=Number($('roundStars').textContent)+1;refreshJourney();refreshGarage();$('feedback').className='feedback good';$('feedback').textContent='أحسنت يا '+name+'! برافو عليك! ⭐';if((round+1)%10===0){$('feedback').textContent='رائع يا '+name+'! أنهيت '+(round+1)+' مراحل! 🏅';speak('رائع يا '+name+'! أنهيت '+(round+1)+' مراحل!')}else{speak('أحسنت يا '+name+'! برافو عليك!')};$('car').classList.add('bump');}
+ else{$('feedback').className='feedback bad';$('feedback').textContent='محاولة حلوة يا '+name+'! جرّب مرة ثانية 💛';speak('محاولة حلوة يا '+name+'، حاول مرة ثانية');locked=false;return}
+ setTimeout(()=>{round++;if(round>=questions.length){finish()}else{loadQuestion()}},1250);
+}
+function finish(){
+ $('progressFill').style.width='100%';$('finishName').textContent=name;
+ $('finalStars').textContent=$('roundStars').textContent;
+ $('finishMessage').textContent='جمعت '+$('roundStars').textContent+' نجمة. استمر بالتعلم يا بطل!';
+ const earned=Number($('roundStars').textContent);
+ const badge=earned>=50?['🏆','وسام العبقري']:earned>=40?['🥇','وسام المتفوق']:earned>=25?['🥈','وسام المجتهد']:['🌟','وسام المحاولة الجميلة'];
+ $('earnedBadge').textContent=badge[0];$('badgeText').textContent=badge[1];
+ const oldBadges=JSON.parse(localStorage.getItem('carLettersBadges')||'[]');
+ if(!oldBadges.includes(badge[1])){oldBadges.push(badge[1]);localStorage.setItem('carLettersBadges',JSON.stringify(oldBadges))}
+ const bests=JSON.parse(localStorage.getItem('carLettersBest')||'{}');
+ bests[level]=Math.max(Number(bests[level]||0),earned);
+ localStorage.setItem('carLettersBest',JSON.stringify(bests));
+ refreshAchievements();
+ show('finish');speak('مبروك يا '+name+'! أنت بطل');
+}
+$('startBtn').addEventListener('click',start);$('againBtn').addEventListener('click',start);$('repeatBtn').addEventListener('click',()=>speak($('questionText').textContent));$('hintBtn').addEventListener('click',()=>{if(!questions[round])return;const answer=questions[round][0];const hint=level==='hard'?'تلميح: الكلمة تبدأ بحرف '+answer.charAt(0):'تلميح: ابحث عن '+answer;$('feedback').className='feedback';$('feedback').textContent='💡 '+hint;speak(hint);});$('homeBtn').addEventListener('click',()=>{refreshAchievements();show('home')});$('finishHomeBtn').addEventListener('click',()=>{refreshAchievements();show('home')});
+$('pauseBtn').addEventListener('click',()=>{locked=true;if('speechSynthesis'in window)speechSynthesis.cancel();show('pause')});$('resumeBtn').addEventListener('click',()=>{show('game');locked=false;speak('يلا نكمل يا '+name)});$('pauseHomeBtn').addEventListener('click',()=>{refreshAchievements();show('home')});$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 الصوت':'🔇 صامت';if(!soundOn&&'speechSynthesis'in window)speechSynthesis.cancel()});
+document.querySelectorAll('[data-lane]').forEach(b=>b.addEventListener('click',()=>{let i=Number(b.dataset.lane);let gate=$('gates').children[i];if(gate)gate.click()}));
+let touchX=0;document.querySelector('.road').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+document.querySelector('.road').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>35){let i=dx>0?2:0;let gate=$('gates').children[i];if(gate)gate.click()}},{passive:true});
+</script>
+</body>
+</html>
